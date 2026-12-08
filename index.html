@@ -125,10 +125,6 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
       <span><span class="brand__n" data-ar="د. ناصف محمد ناصف" data-en="Dr. Nasef Mohamed Nasef">د. ناصف محمد ناصف</span><span class="brand__s" data-ar="جراحة العظام ومنظار المفاصل" data-en="Orthopaedic surgery and joint arthroscopy">جراحة العظام ومنظار المفاصل</span></span>
     </a>
     <div class="hd__act">
-      <div class="switch" role="group" aria-label="Language">
-        <button id="btnAr" aria-pressed="true" data-ar="عربي" data-en="AR">عربي</button>
-        <button id="btnEn" aria-pressed="false" data-ar="English" data-en="EN">English</button>
-      </div>
       <a class="tel" href="tel:+201212283383"><span>01212283383</span></a>
     </div>
   </div>
@@ -266,7 +262,7 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
 (function(){
   var nodes=[].slice.call(document.querySelectorAll('[data-ar]'));
   var opts=[].slice.call(document.querySelectorAll('option[data-ar]'));
-  var btnAr=document.getElementById('btnAr'), btnEn=document.getElementById('btnEn');
+  var btnAr=document.getElementById('btnAr'), btnEn=document.getElementById('btnEn'); /* Arabic-only: no switch */
   var msg=document.getElementById('msg'), fSpec=document.getElementById('f-spec'), fBranch=document.getElementById('f-branch');
   var jt=document.getElementById('jt'), jp=document.getElementById('jp');
   var joints=[].slice.call(document.querySelectorAll('.joint'));
@@ -293,13 +289,9 @@ h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
     document.documentElement.dir = l==='ar'?'rtl':'ltr';
     nodes.forEach(function(n){ n.textContent = n.getAttribute('data-'+l) || n.textContent; });
     opts.forEach(function(o){ o.textContent = o.getAttribute('data-'+l) || o.textContent; });
-    btnAr.setAttribute('aria-pressed', l==='ar'?'true':'false');
-    btnEn.setAttribute('aria-pressed', l==='en'?'true':'false');
     document.title = l==='ar' ? 'د. ناصف محمد ناصف — جراحة العظام ومنظار المفاصل' : 'Dr. Nasef Mohamed Nasef — orthopaedic surgery and joint arthroscopy';
     paintJoint(); updateMsg();
   }
-  btnAr.addEventListener('click',function(){applyLang('ar')});
-  btnEn.addEventListener('click',function(){applyLang('en')});
   fSpec.addEventListener('change',updateMsg);
   fBranch.addEventListener('change',updateMsg);
   joints.forEach(function(b){
